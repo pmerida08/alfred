@@ -1,6 +1,6 @@
 ---
 name: clipper
-description: "Convierte un directo largo de YouTube en una recopilación horizontal de 20-35 min, o en Shorts 9:16, con título y descripción listos para subir. Úsala cuando Pablo pase un link de un VOD o directo y pida cortarlo, sacar clips, hacer una recopilación o unos shorts, 'córtame esto', 'saca los mejores momentos', o cuando haya trabajos esperando en la cola de Clipper. Herramienta local en D:\\Proyectos\\Clipper — sin APIs de pago."
+description: "Convierte un directo largo de YouTube en una recopilación horizontal de 20-35 min, o en Shorts 9:16, con título y descripción listos para subir. Úsala cuando Pablo pase un link de un VOD o directo y pida cortarlo, sacar clips, hacer una recopilación o unos shorts, 'córtame esto', 'saca los mejores momentos', o cuando haya trabajos esperando en la cola de Clipper o lotes de la pestaña Crear esperando a Alfred. Herramienta local en D:\\Proyectos\\Clipper — sin APIs de pago."
 ---
 
 # Clipper — VOD a vídeo largo y a Shorts
@@ -41,6 +41,33 @@ producto.
 `peaks` (energía del audio) → elegir momentos que despierten algo y tengan
 remate → encuadrar (`crop` si la cámara ocupa la pantalla, `pip` si es gameplay
 con facecam) → `cut`.
+
+## Ruta C — Clips automáticos (pestaña «Crear» de la web)
+
+Pablo pega una URL en `http://127.0.0.1:8730/#crear` y `src/auto.py` lo hace todo:
+subtítulos → `claude -p` elige y puntúa los momentos → render de cada clip con
+`shorts.render_clip` → galería ordenada por puntuación. Cada lote vive en
+`work/auto/<lote>/lote.json`.
+
+Si `claude -p` no está disponible (sin sesión de la suscripción o sin saldo), el lote
+queda en **esperando_alfred** y Pablo te dirá «elige los momentos del lote X». Entonces:
+
+1. `python src/auto.py ver <lote>` (opciones: número, duración, rango, indicaciones).
+2. Lee entero `work/auto/<lote>/eleccion.prompt.md`: es el mismo encargo que recibe
+   Claude, con los criterios, los picos y el transcript con marcas.
+3. Escribe la respuesta `{"clips": [{inicio, fin, puntuacion, motivo, gancho, titulo,
+   descripcion, tags}]}` (esquema en `auto.ESQUEMA`) en `.tmp/` de Alfred.
+4. Con el servidor en marcha: `POST /api/auto/<lote>/eleccion` con ese JSON
+   (`Content-Type: application/json`); renderiza en segundo plano y la web lo enseña.
+   Sin servidor: `python src/auto.py elegir <lote> <fichero>` (en segundo plano: tarda
+   unos minutos por clip).
+
+Fuentes: YouTube y VODs de Twitch o Kick (en Kick, la URL `kick.com/<canal>/videos/<id>` del navegador). Sin subtítulos, se transcribe el tramo: pide «desde» y «hasta» si el VOD es largo. Opciones `--traducir en|pt|...` (subtítulos y textos en otro idioma) y `--musica auto|<pista>` (biblioteca con licencia en `assets/musica/`).
+
+Para retocar un clip ya hecho (Pablo usa «Editar» en la galería; desde el chat):
+`python src/auto.py editar <lote> <slug> [--inicio m:ss] [--fin m:ss] [--gancho ...]
+[--titulo ...] [--formato 9:16|1:1|16:9] [--encuadre ...] [--subtitulos ...]`. Si cambia
+algo visible, re-renderiza solo ese clip (en segundo plano: tarda unos minutos).
 
 ## Reglas que no se saltan
 

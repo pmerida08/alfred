@@ -35,10 +35,9 @@ El canal es **Sin Relleno** `@sinrellenoyt` (`UCspr4dZnscnMUhmoZWIa8NA`, el anti
 Echo Sites, teléfono verificado). Desde el 2026-11-14 su nicho es **negocios y
 emprendimiento**, con fuente CC **Dinstinto** (`docs/CANAL.md`). El canal viejo
 `UCclo_6d1Lgow8BfQ1RDZSGw` volvió a ser el personal de Pablo: no tocarlo.
-Segundo canal desde el 2026-11-19: **Leonida Clips** (`UCf9LW3KI_e6cr5w2opQEV_Q`,
-identificador `@pmerida`; Studio rechazó los nuevos), clips de streamers jugando a
-GTA 6, con banner y avatar de `assets/canal/banner_gta6.py` y registro
-`docs/TANDAS_LEONIDA.md`. Solo material con campaña de clipping o permiso escrito.
+El segundo canal (`UCf9LW3KI_e6cr5w2opQEV_Q`, antes Leonida Clips, Shorts de GTA 6
+del 2026-11-19 al 27, registro `docs/TANDAS_LEONIDA.md`) ya no es de Shorts: ahora es
+**Relatos del Mezquite**, vídeo largo con IA (`directives/canal_relatos.md`).
 La tabla de canales vive en la skill `tanda-shorts`.
 Adaptarlo a otro nicho = descripción, palabras clave y banner
 (`assets/canal/banner_negocios.py`, Pillow, sin créditos). Cambios en el canal
@@ -112,7 +111,7 @@ subtítulos sin tapar caras, gancho legible, encuadre sobre quien habla.
 `SendUserFile` con los mp4 (si pasan de 30 MB, una versión ligera) y los textos
 en el mensaje.
 
-**Programar en Studio (solo si Pablo lo pide expresamente).** Calendario por
+**Programar en Studio (con `/tanda-shorts` es automático, ver `standing-orders/contenido.md`; fuera de él, solo si Pablo lo pide expresamente).** Calendario por
 defecto: 2 Shorts al día a las 18:00 y 23:00 (hora de España), alternando
 fuentes y con el más fuerte primero. Con Claude in Chrome:
 - `file_upload` no admite más de 10 MB: sacar una versión 1080×1920 a dos pasadas con

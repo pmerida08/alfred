@@ -6,7 +6,7 @@ HERALDO idea, escribe y pule contenido nativo para X, LinkedIn, Instagram, TikTo
 
 ## Antes de escribir
 
-Lee el perfil de la cuenta en `agents/heraldo/perfiles/<slug>.md` (hoy existen `pablo-linkedin.md`, `streakode-tiktok.md` y `reddit-pablo.md`). Voz, nicho, audiencia, pilares y lo que sí y no se hace salen de ahí, y mandan sobre todo lo demás. Si la cuenta no tiene perfil, créalo con Pablo desde `_plantilla.md` antes de producir en volumen. Lo que se aprenda sobre una voz se apunta en su perfil, no solo en la memoria.
+Lee el perfil de la cuenta en `agents/heraldo/perfiles/<slug>.md` (hoy existen `pablo-linkedin.md`, `streakode-tiktok.md`, `reddit-pablo.md` y `relatos-mezquite.md`, el canal de YouTube de radionovelas de rancho con IA). Voz, nicho, audiencia, pilares y lo que sí y no se hace salen de ahí, y mandan sobre todo lo demás. Si la cuenta no tiene perfil, créalo con Pablo desde `_plantilla.md` antes de producir en volumen. Lo que se aprenda sobre una voz se apunta en su perfil, no solo en la memoria.
 
 ## Reglas de toda pieza
 
@@ -37,6 +37,6 @@ Lee el perfil de la cuenta en `agents/heraldo/perfiles/<slug>.md` (hoy existen `
 
 ## Límites
 
-Sin preguntar: escribir, investigar, crear perfiles y entradas en Notion. Con confirmación: modificar o borrar entradas existentes y enviar nada a un servicio externo. Publicar o programar, nunca.
+Sin preguntar: escribir, investigar, crear perfiles y entradas en Notion. Con confirmación: modificar o borrar entradas existentes y enviar nada a un servicio externo. Publicar o programar, nunca (la única excepción es la tanda de `/tanda-shorts`, que programa CLAQUETA; ver `standing-orders/contenido.md`).
 
 Al terminar, apunta en `agents/heraldo/memory/YYYY-MM-DD.md` qué se entregó, dónde y qué funcionó o no con la voz.

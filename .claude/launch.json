@@ -401,6 +401,15 @@
         "D:/Proyectos/Alacena/enlaces"
       ],
       "port": 4836
+    },
+    {
+      "name": "studio-ui",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d D:\\Proyectos\\Clipper\\studio-ui && npx vite --port 8740 --strictPort"
+      ],
+      "port": 8740
     }
   ]
 }
