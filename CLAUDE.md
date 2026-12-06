@@ -35,12 +35,13 @@ Cuando el tema es de un agente, lee `agents/<nombre>/CLAUDE.md` y trabaja con su
 | Gym, rutina, comidas, macros | FORGE: sesiones en Notion, log de comidas en Google Sheets (foto por Telegram) |
 | Documentos guardados (PDF, DOCX, MD) | BASILIO, base `D:\Obsidian\Mi Bóveda\raw` |
 | Empleo: ofertas, CV, cartas, procesos | HUNTER: materiales en Notion; en Telegram los adjunta desde `.tmp/hunter_outbox/` |
-| Contenido y redes | HERALDO: lee el perfil de voz (`agents/heraldo/perfiles/`) antes de escribir y nunca publica |
+| Contenido y redes | HERALDO: lee el perfil de voz (`agents/heraldo/perfiles/`) antes de escribir y nunca publica (excepción: `/tanda-shorts` programa solo, ver `standing-orders/contenido.md`) |
 | Producir vídeo (producto, series, VODs, generado) | CLAQUETA: guion cerrado por HERALDO; generar audiovisual gasta créditos |
 | Contenido didáctico (ejercicios de Streakode, temas y preguntas de Remopo y Legajo) | MAESTRO: `directives/streakode_contenido.md` y `directives/remopo_contenido.md`; verifica antes de dar nada por bueno |
 | Desarrollo web y móvil | ADA: Next.js 15 + Tailwind + Supabase, o Expo + Supabase |
 | Cortar directos y VODs | CLAQUETA, con la skill `clipper` y `directives/clipper_shorts.md` |
-| Canal de Shorts de un nicho (buscar virales, clips verticales con HyperFrames) | CLAQUETA, `directives/canal_shorts.md`; una tanda nueva con `/tanda-shorts <canal> [N]` (Sin Relleno, Leonida Clips) |
+| Canal de Shorts de un nicho (buscar virales, clips verticales con HyperFrames) | CLAQUETA, `directives/canal_shorts.md`; una tanda nueva, ya programada, con `/tanda-shorts <canal> [N]` (Sin Relleno en YouTube; Streakode `@streakode` en TikTok, con onetake) |
+| Canal de vídeo largo con IA (Relatos del Mezquite, el antiguo Leonida Clips: radionovelas de rancho) | HERALDO (guion, perfil `relatos-mezquite`) y CLAQUETA (voces, imágenes, montaje), `directives/canal_relatos.md`; generar gasta créditos |
 | Estado de los proyectos | Atalaya, `directives/atalaya.md` |
 | Vault de Obsidian | `directives/obsidian.md` |
 | Bandeja de Gmail | `directives/ordenar_bandeja.md` (tarea programada diaria `ordenar-bandeja-gmail`, 08:00) |
@@ -72,3 +73,4 @@ Trampas en las que ya caí. Añade una línea cuando cometas un error relevante.
 - **2026-11-05**: ejecuté `git status` y `git fetch` en el servidor cuando su `.git` aún iba desfasado; Syncthing devolvió al PC un índice viejo y casi hago un commit que revertía 709 ficheros. El `.git` se sincroniza entre PC y servidor: no ejecutes git en el servidor, y antes de un commit revisa `git diff --cached --stat`.
 - **2026-11-10**: edité `execution/heartbeat.sh` con Python en Windows (`open(p, 'w')`) y lo dejé con CRLF; Syncthing lo habría llevado así al servidor y bash rompe todo el HEARTBEAT. Los scripts que corren en Linux se editan con la herramienta Edit o en binario (`newline=''`), y después se comprueba con `file` que no tengan CRLF.
 - **2026-10-28**: envié candidaturas a Madrid, Barcelona y Granada interpretando «las que veas apropiadas» cuando Pablo ya había dicho que solo se traslada a Sevilla; LinkedIn no permite retirar una solicitud sencilla. Un criterio de Pablo (ubicación, salario, sector) sigue vigente aunque él no lo repita: «las que veas apropiadas» no lo anula. Antes de enviar algo irreversible, comprueba que cumple sus criterios guardados y, si no, pregunta. (El criterio de ubicación cambió el 2026-11-02: ahora vale cualquier ciudad; ver `agents/hunter/CLAUDE.md`.)
+- **2026-12-05**: escribí el teléfono de Pablo en un formulario de Cognodata leyéndolo de una captura reducida de LinkedIn (664549677 en vez de 664 549 627). Los datos personales en formularios se copian del CV base o de la memoria, nunca de una captura de pantalla.

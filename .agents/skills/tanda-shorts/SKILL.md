@@ -1,6 +1,6 @@
 ---
 name: tanda-shorts
-description: "Saca una tanda nueva de Shorts para uno de los canales de Pablo (Sin Relleno, negocios; Leonida Clips, streamers jugando a GTA 6; Streakode, TikTok @streakode de la app, hecho con onetake) y la deja programada: elige fuentes con permiso que no se hayan usado, corta o compone los momentos, renderiza en 9:16, los revisa y los programa en YouTube Studio o TikTok Studio con Claude in Chrome. Úsala cuando Pablo diga /tanda-shorts <canal> <número>, 'hazme otra tanda', 'saca más shorts para el canal', 'nuevos shorts para Sin Relleno / Leonida / Streakode'. Formato: /tanda-shorts <canal> [N] [url]."
+description: "Saca una tanda nueva de Shorts para uno de los canales de Pablo (Sin Relleno, negocios; Streakode, TikTok @streakode de la app, hecho con onetake) y la deja programada: elige fuentes con permiso que no se hayan usado, corta o compone los momentos, renderiza en 9:16, los revisa y los programa en YouTube Studio o TikTok Studio con Claude in Chrome. Úsala cuando Pablo diga /tanda-shorts <canal> <número>, 'hazme otra tanda', 'saca más shorts para el canal', 'nuevos shorts para Sin Relleno / Streakode'. Formato: /tanda-shorts <canal> [N] [url]."
 ---
 
 # Tanda de Shorts
@@ -27,8 +27,11 @@ Invocar el comando es el sí de Pablo para programar la tanda (orden del 2026-11
 | Alias | Canal | Plataforma e ID | Nicho | Fuentes válidas | Registro (en `D:\Proyectos\Clipper\docs\`) |
 |---|---|---|---|---|---|
 | `sinrelleno`, `sin-relleno` | Sin Relleno `@sinrellenoyt` | YouTube `UCspr4dZnscnMUhmoZWIa8NA` | Negocios y emprendimiento | Vídeos **CC BY** (Dinstinto u otra fuente CC aprobada) | `TANDAS.md` |
-| `leonida`, `gta6`, `gta` | Leonida Clips `@pmerida` | YouTube `UCf9LW3KI_e6cr5w2opQEV_Q` | Streamers jugando a GTA 6 | **Campaña de clipping activa** del streamer (Whop, Content Rewards, Vues…) o **permiso escrito** del streamer | `TANDAS_LEONIDA.md` |
 | `streakode`, `tiktok` | Streakode `@streakode` | TikTok (TikTok Studio) | Devs: la app «Duolingo para devs» | **Propias**: la app de Pablo, compuesta con onetake. Recursos gráficos de terceros solo con licencia libre verificada | `TANDAS_STREAKODE.md` |
+
+**Leonida Clips ya no es un canal de Shorts:** desde el 2026-11-27 es **Relatos del
+Mezquite**, de vídeo largo hecho con IA (`directives/canal_relatos.md`). Si piden
+`/tanda-shorts leonida` o `gta6`, se dice y no se hace tanda.
 
 Cada canal tiene su registro: fuentes aprobadas, piezas o tramos ya usados y
 calendario de cada tanda. Se lee al empezar y se actualiza al terminar. Un canal nuevo
@@ -59,21 +62,6 @@ Elegir N/3 vídeos (redondeando hacia arriba): **licencia CC** (columna `cc`; si
 la tiene, descartado), no usados en el registro, outlier ≥ 2x, ≥ 20 min, con picos.
 Si Dinstinto se queda corto: `python src/buscar.py nicho "podcast negocios"
 "entrevista emprendedor" --cc` y proponer la fuente nueva a Pablo antes de usarla.
-
-**Leonida Clips**
-
-1. Permiso primero. Revisar las campañas de GTA 6 abiertas (Whop, Content Rewards,
-   tablones como gtaviclipper.com/board) y las fuentes aprobadas del registro. Solo
-   valen streamers con campaña activa cuyo brief permita YouTube Shorts, o con
-   permiso escrito guardado en el registro. Unirse a una campaña (crear cuenta,
-   aceptar términos) lo hace Pablo o se hace con su sí.
-2. De esos streamers, los directos de GTA 6 más vistos de los últimos días:
-   `python src/buscar.py canal <canal de VODs del streamer> --top 20` o el VOD que
-   indique la campaña. Si la campaña pide sonido, texto o enlace concretos, se
-   cumplen al pie de la letra (van en `shorts.json`).
-3. Si ningún streamer con permiso tiene directos de GTA 6, se para aquí y se le
-   dice a Pablo qué campañas hay y qué hace falta para entrar. No se corta material
-   de streamers sin permiso, aunque el clip sea viral.
 
 **Streakode (onetake)**
 
@@ -108,11 +96,9 @@ el momento y terminar en el remate, no en mitad de frase. 30–60 s. Saltar
 patrocinios leídos y los tramos ya usados.
 
 Escribir `work/<id>/shorts.json` con `json.dumps` (`canal`: el nombre del canal
-de la tabla). Encuadre: `cara` en entrevistas (Sin Relleno); en directos de
-juego (Leonida) `fondo`, para que se vea la partida entera con el fondo
-desenfocado, salvo que el momento sea la reacción a cámara. Títulos < 60
+de la tabla). Encuadre: `cara` en entrevistas (Sin Relleno). Títulos < 60
 caracteres con la afirmación fuerte; gancho de 3–8 palabras; descripción de una
-línea; tags del nicho (Leonida: `gta 6`, `gta vi`, nombre del streamer…).
+línea; tags del nicho.
 
 ### Sin Relleno: qué momentos y qué títulos
 
@@ -199,7 +185,7 @@ de entrega y se explica en el informe:
 
 Nunca «Publicar» directo: siempre programado, con fecha futura.
 
-**YouTube (Sin Relleno, Leonida):** «Programar en Studio» de
+**YouTube (Sin Relleno):** «Programar en Studio» de
 `directives/canal_shorts.md` al pie de la letra: la URL de Studio lleva el ID de la
 tabla (si no, cambiar de canal desde el avatar), «Programar» con Hora local
 (GMT+01:00, o GMT+02:00 en horario de verano). En la descripción, la línea de

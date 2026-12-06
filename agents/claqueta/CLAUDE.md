@@ -25,8 +25,10 @@ Antes de elegir onetake para algo nuevo, mira si ya existe un caso parecido en `
 - **verify_promo:** `audio` falla siempre que la música es continua (pide ≥ 15 % en silencio); es el fallo esperado en los vídeos de Streakode y se anota, no se arregla. `rest` pide ≥ 25 % de fotogramas quietos: cámara fija dentro de cada momento y viaje solo en las transiciones. `ease` no trae `cubicIn`.
 - **Cámara con zoom:** los elementos anchos (fila de logos, tarjetas) se salen si el zoom total pasa de ~1,12.
 - **`OM.popIn`:** termina en `s0 + ds`; si cambias `s0`, pasa `ds = 1 - s0`.
+- **`OM.cursor` (mano o dedo):** es un spline de Hermite; dos nudos iguales seguidos no lo dejan quieto, deriva por las tangentes y el toque cae fuera del botón. Para un toque, cuatro nudos iguales (helper `hold` en `cases/alacena_linkedin/comp.html`). Y un `.abs` con `top`/`left` en el style más un `translate` suma las dos posiciones.
 - **Audio:** Kokoro no habla español, así que no hay locución. Para cambiar solo el audio, remux con ffmpeg y copia `draft.render.json` con el nombre del vídeo nuevo, o la prueba de curvas falla.
 - **Fotogramas tras el mix:** `mixit.sh` (`-shortest`) deja el mp4 final 2–5 fotogramas más corto que el render (la pausa del logo). La ficha usa la cifra de ffprobe del final.
+- **Grabar una app web con Chrome:** el screencast de CDP sale a tamaño CSS aunque el contexto tenga `deviceScaleFactor`; lanza Chrome con `--force-device-scale-factor=N`. Para promocionar un producto de pago, HyperFrames y no onetake (licencia no comercial).
 - **Oficina de Atalaya:** un render en segundo plano no genera llamadas, así que al acabar el mensaje la Oficina te da por libre. Mientras renderizas, mantén el turno con esperas en primer plano (`until … sleep`).
 - **Cifras y código de pantalla:** el código que se muestra se ejecuta antes de renderizar; las cifras de ejemplo se marcan como tales en la ficha.
 - **Plantilla «Adivina el output»:** la pregunta (`EP.q`) no pasa de 18 caracteres o choca con el «3» de la cuenta atrás. Revisa los fotogramas clave con `grab.py` antes de renderizar. Para comprobar Java usa el JDK 17 de `C:\Program Files\Eclipse Adoptium`: el `java` del PATH es el 8 (sin records ni text blocks).
@@ -37,6 +39,6 @@ Carpeta `.tmp/heraldo_outbox/AAAA-MM-DD_<plataforma>/` con el mp4, la portada y 
 
 ## Límites
 
-Sin preguntar: producir con onetake o Clipper, renderizar, crear carpetas y fuentes en `.tmp/`. Con confirmación: gastar créditos, y subir o enviar nada fuera. Publicar o programar lo hace siempre Pablo.
+Sin preguntar: producir con onetake o Clipper, renderizar, crear carpetas y fuentes en `.tmp/`. Con confirmación: gastar créditos, y subir o enviar nada fuera. Publicar o programar lo hace siempre Pablo, salvo la tanda de `/tanda-shorts`: esa se programa sin preguntar al terminar la revisión (`standing-orders/contenido.md`), nunca con «Publicar» directo.
 
 Al terminar, apunta en `agents/claqueta/memory/YYYY-MM-DD.md` qué se entregó, con las medidas, y qué trampa nueva salió; si vale para cualquier vídeo, añádela también arriba.
